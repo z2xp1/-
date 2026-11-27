@@ -31,6 +31,8 @@ jobs:
           npm run build
       - name: Create Android project and sync web assets
         run: |
+          CAP_VER=$(node -e "try{console.log(require('./node_modules/@capacitor/core/package.json').version.split('.')[0])}catch(e){try{console.log(require('./node_modules/@capacitor/cli/package.json').version.split('.')[0])}catch(e){console.log('latest')}}")
+          npm install "@capacitor/android@${CAP_VER}"
           npx cap add android
           npx cap sync android
       - name: Build debug APK
@@ -42,5 +44,6 @@ jobs:
           name: motion-studio-pro-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
 
 
